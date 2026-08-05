@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dot Matrix Clock</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="title">DOT MATRIX CLOCK</span>
+      <label class="switch">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="preview-box">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+
+    <section class="field">
+      <label for="tzSearch">Timezone / Region</label>
+      <input type="text" id="tzSearch" placeholder="Search e.g. Tokyo, London, UTC…" autocomplete="off" />
+      <div id="tzList" class="tz-list"></div>
+      <div class="tz-current" id="tzCurrent"></div>
+    </section>
+
+    <section class="field row">
+      <div>
+        <label>Format</label>
+        <div class="toggle-group" id="formatGroup">
+          <button type="button" data-val="24">24h</button>
+          <button type="button" data-val="12">12h</button>
+        </div>
+      </div>
+      <div>
+        <label>Seconds</label>
+        <div class="toggle-group" id="secondsGroup">
+          <button type="button" data-val="show">Show</button>
+          <button type="button" data-val="hide">Hide</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="field">
+      <label>Accent color</label>
+      <div class="swatches" id="accentGroup">
+        <button type="button" data-accent="amber" class="swatch amber" title="Amber"></button>
+        <button type="button" data-accent="green" class="swatch green" title="Green"></button>
+        <button type="button" data-accent="cyan" class="swatch cyan" title="Cyan"></button>
+        <button type="button" data-accent="red" class="swatch red" title="Red"></button>
+      </div>
+    </section>
+
+    <section class="field">
+      <label>Corner position</label>
+      <div class="corner-grid" id="cornerGroup">
+        <button type="button" data-corner="top-left">↖</button>
+        <button type="button" data-corner="top-right">↗</button>
+        <button type="button" data-corner="bottom-left">↙</button>
+        <button type="button" data-corner="bottom-right">↘</button>
+      </div>
+    </section>
+
+    <footer>rockstar!</footer>
+  </div>
+  <script src="dotfont.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
